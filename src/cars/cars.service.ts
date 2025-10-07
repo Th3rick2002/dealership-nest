@@ -7,23 +7,7 @@ import { UpdateCarDto } from './DTO';
 @Injectable()
 export class CarsService {
 
-  private cars: Car[] = [
-    {
-      id: uuid(),
-      brand: 'Toyota',
-      model: 'Coralla'
-    },
-    {
-      id: uuid(),
-      brand: 'Honda',
-      model: 'Civic'
-    },
-    {
-      id: uuid(),
-      brand: 'Jeep',
-      model: 'Cherokee'
-    }
-  ]
+  private cars: Car[] = []
 
   findAllCars() {
     return this.cars
@@ -64,5 +48,9 @@ export class CarsService {
   delete(id: string) {
      let car = this.findOneCarById( id );
      this.cars = this.cars.filter( car => car.id !== id );
+  }
+
+  fillCarsWitchSeedData(cars: Car[]) {
+    this.cars = cars;
   }
 }

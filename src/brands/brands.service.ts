@@ -7,13 +7,7 @@ import { Brand } from './entities/brand.entity';
 @Injectable()
 export class BrandsService {
 
-  private brands: Brand[] = [
-    {
-      id: uuid(),
-      name: 'Toyota',
-      createAt: new Date().getTime(),
-    }
-  ];
+  private brands: Brand[] = [];
 
   create(createBrandDto: CreateBrandDto) {
     const brand = {
@@ -60,5 +54,9 @@ export class BrandsService {
   remove(id: string) {
     const brand = this.findOne( id );
     this.brands = this.brands.filter( brand => brand.id !== id );
+  }
+
+  fillBrandsWitchSeedData(brands: Brand[]) {
+    this.brands = brands;
   }
 }
