@@ -63,7 +63,6 @@ export class CarsService {
 
   delete(id: string) {
      let car = this.findOneCarById( id );
-    console.log(car);
      this.cars = this.cars.filter( car => car.id !== id );
   }
 }
