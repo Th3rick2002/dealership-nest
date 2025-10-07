@@ -3,7 +3,7 @@
 //
 // export class UpdateBrandDto extends PartialType(CreateBrandDto) {}
 
-import { IsString, MinLength } from 'class-validator';
+import { IsString, MinLength } from "class-validator";
 
 export class UpdateBrandDto {
   @IsString()

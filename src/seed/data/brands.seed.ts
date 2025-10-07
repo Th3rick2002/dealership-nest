@@ -1,31 +1,31 @@
 import { Brand } from "src/brands/entities/brand.entity";
-import { v4 as uuid } from 'uuid';
-import { Car } from '../../cars/interfaces/car.interface';
+import { v4 as uuid } from "uuid";
+import { Car } from "../../cars/interfaces/car.interface";
 
 export const BRANDS_SEED: Brand[] = [
   {
     id: uuid(),
-    name: 'Volvo',
+    name: "Volvo",
     createAt: new Date().getTime(),
   },
   {
     id: uuid(),
-    name: 'Toyota',
+    name: "Toyota",
     createAt: new Date().getTime(),
   },
   {
     id: uuid(),
-    name: 'Honda',
+    name: "Honda",
     createAt: new Date().getTime(),
   },
   {
     id: uuid(),
-    name: 'Jeep',
+    name: "Jeep",
     createAt: new Date().getTime(),
   },
   {
     id: uuid(),
-    name: 'Tesla',
+    name: "Tesla",
     createAt: new Date().getTime(),
-  }
+  },
 ];

@@ -6,43 +6,40 @@ import {
   Param,
   Patch,
   Post,
-  ParseUUIDPipe
-} from '@nestjs/common';
-import { CarsService } from './cars.service';
-import { CreateCarDto, UpdateCarDto } from './DTO';
+  ParseUUIDPipe,
+} from "@nestjs/common";
+import { CarsService } from "./cars.service";
+import { CreateCarDto, UpdateCarDto } from "./DTO";
 
-@Controller('cars')
+@Controller("cars")
 export class CarsController {
-
-  constructor(
-    private readonly carsService: CarsService
-  ) {}
+  constructor(private readonly carsService: CarsService) {}
 
   @Get()
   getAllCars() {
     return this.carsService.findAllCars();
   }
 
-  @Get(':id')
-  getCarById( @Param('id', ParseUUIDPipe) id: string) {
-    return this.carsService.findOneCarById( id );
+  @Get(":id")
+  getCarById(@Param("id", ParseUUIDPipe) id: string) {
+    return this.carsService.findOneCarById(id);
   }
 
   @Post()
-  createCar( @Body() createCarDTO: CreateCarDto ){
-    return this.carsService.create( createCarDTO );
+  createCar(@Body() createCarDTO: CreateCarDto) {
+    return this.carsService.create(createCarDTO);
   }
 
-  @Patch(':id')
+  @Patch(":id")
   update(
-    @Param('id', ParseUUIDPipe) id: string,
-    @Body() updateCarDTO: UpdateCarDto
-  ){
-    return this.carsService.update( id, updateCarDTO );
+    @Param("id", ParseUUIDPipe) id: string,
+    @Body() updateCarDTO: UpdateCarDto,
+  ) {
+    return this.carsService.update(id, updateCarDTO);
   }
 
-  @Delete(':id')
-  deleteCar( @Param('id', ParseUUIDPipe) id: string){
-    return this.carsService.delete( id );
+  @Delete(":id")
+  deleteCar(@Param("id", ParseUUIDPipe) id: string) {
+    return this.carsService.delete(id);
   }
 }
